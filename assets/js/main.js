@@ -538,6 +538,38 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentPage = 'home';
   const pageOrder = ['home', 'about', 'project', 'graphic-design', 'illustration', '3d-modelling', 'group-works', 'playground', 'contact'];
 
+  // ==========================================================
+  // GOOGLE ANALYTICS 4 (GA4) PAGE_VIEW TRACKER (Measurement ID: G-CQXCT2996J)
+  // Memantau perpindahan seluruh halaman utama, kategori project, dan detail karya
+  // ==========================================================
+  const GA_MEASUREMENT_ID = 'G-CQXCT2996J';
+  const gaPageTitles = {
+    home: 'Portfolio Abel - Home',
+    about: 'Portfolio Abel - About Me',
+    project: 'Portfolio Abel - Project',
+    'graphic-design': 'Portfolio Abel - Project / Graphic Design',
+    illustration: 'Portfolio Abel - Project / Illustration',
+    '3d-modelling': 'Portfolio Abel - Project / 3D Modelling',
+    'group-works': 'Portfolio Abel - Project / Group Works',
+    playground: 'Portfolio Abel - Playground Photobooth',
+    contact: 'Portfolio Abel - Contact Me'
+  };
+
+  function trackGA4PageView(virtualPath, pageTitle) {
+    if (typeof window.gtag !== 'function') return;
+    const basePath = (window.location.pathname || '/').replace(/\/index\.html$/i, '').replace(/\/$/, '');
+    const cleanVirtual = virtualPath.startsWith('/') ? virtualPath : `/${virtualPath}`;
+    const fullPath = `${basePath}${cleanVirtual}` || '/';
+    const fullLocation = `${window.location.origin}${fullPath}`;
+
+    window.gtag('event', 'page_view', {
+      send_to: GA_MEASUREMENT_ID,
+      page_title: pageTitle || document.title,
+      page_path: fullPath,
+      page_location: fullLocation
+    });
+  }
+
   const polkaCanvas = document.getElementById('polka-canvas');
 
   // Background Blur Control: rada blur saat membuka menu, jernih saat di beranda
@@ -652,6 +684,23 @@ document.addEventListener('DOMContentLoaded', () => {
         window.stopPhotoboothCamera();
       }
     }
+
+    // Kirim event page_view ke Google Analytics 4 saat pengunjung berpindah halaman
+    const virtualPathMap = {
+      home: '/',
+      about: '/about-me',
+      project: '/project',
+      'graphic-design': '/project/graphic-design',
+      illustration: '/project/illustration',
+      '3d-modelling': '/project/3d-modelling',
+      'group-works': '/project/group-works',
+      playground: '/playground',
+      contact: '/contact-me'
+    };
+    trackGA4PageView(
+      virtualPathMap[targetPage] || `/${targetPage}`,
+      gaPageTitles[targetPage] || `Portfolio Abel - ${targetPage}`
+    );
   }
 
   // Handle Logo Click (Go to Home)
@@ -1209,6 +1258,10 @@ document.addEventListener('DOMContentLoaded', () => {
     carouselAnimating = true;
     currentIllustrationIndex = (currentIllustrationIndex + direction + SLIDE_COUNT) % SLIDE_COUNT;
     setCarouselPosition(carouselPos + direction, true);
+    const activeItem = illustrationData[currentIllustrationIndex];
+    if (activeItem) {
+      trackGA4PageView(`/project/illustration/${activeItem.id}`, `Portfolio Abel - Illustration: ${activeItem.title}`);
+    }
     // Cadangan bila event transitionend tidak terpanggil
     clearTimeout(carouselSafetyTimer);
     carouselSafetyTimer = setTimeout(finishSlide, 700);
@@ -1237,6 +1290,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Langsung tampilkan karya yang diklik (tanpa animasi geser)
     setCarouselPosition(index + 1, false);
+    const activeItem = illustrationData[currentIllustrationIndex];
+    if (activeItem) {
+      trackGA4PageView(`/project/illustration/${activeItem.id}`, `Portfolio Abel - Illustration: ${activeItem.title}`);
+    }
   }
 
   // 1. Klik masing-masing dari 4 kartu karya untuk membuka detail (tanpa ripple agar overflow: visible & shadow asli terjaga)
@@ -1514,6 +1571,10 @@ document.addEventListener('DOMContentLoaded', () => {
     modelingCarouselAnimating = true;
     currentModelingIndex = (currentModelingIndex + direction + MODELING_SLIDE_COUNT) % MODELING_SLIDE_COUNT;
     setModelingCarouselPosition(modelingCarouselPos + direction, true);
+    const activeItem = modelingData[currentModelingIndex];
+    if (activeItem) {
+      trackGA4PageView(`/project/3d-modelling/${activeItem.id}`, `Portfolio Abel - 3D Modelling: ${activeItem.title}`);
+    }
     clearTimeout(modelingCarouselSafetyTimer);
     modelingCarouselSafetyTimer = setTimeout(finishModelingSlide, 700);
   }
@@ -1541,6 +1602,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnModelingBackHeart) btnModelingBackHeart.style.display = 'none';
 
     setModelingCarouselPosition(index + 1, false);
+    const activeItem = modelingData[currentModelingIndex];
+    if (activeItem) {
+      trackGA4PageView(`/project/3d-modelling/${activeItem.id}`, `Portfolio Abel - 3D Modelling: ${activeItem.title}`);
+    }
   }
 
   // 1. Klik masing-masing dari 4 kartu 3D Modelling (tanpa ripple agar overflow: visible & shadow asli terjaga)
@@ -1855,6 +1920,10 @@ document.addEventListener('DOMContentLoaded', () => {
     graphicDesignCarouselAnimating = true;
     currentGraphicDesignIndex = (currentGraphicDesignIndex + direction + GRAPHIC_DESIGN_SLIDE_COUNT) % GRAPHIC_DESIGN_SLIDE_COUNT;
     setGraphicDesignCarouselPosition(graphicDesignCarouselPos + direction, true);
+    const activeItem = graphicDesignData[currentGraphicDesignIndex];
+    if (activeItem) {
+      trackGA4PageView(`/project/graphic-design/${activeItem.id}`, `Portfolio Abel - Graphic Design: ${activeItem.title}`);
+    }
     clearTimeout(graphicDesignCarouselSafetyTimer);
     graphicDesignCarouselSafetyTimer = setTimeout(finishGraphicDesignSlide, 700);
   }
@@ -1882,6 +1951,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnGraphicDesignBackHeart) btnGraphicDesignBackHeart.style.display = 'none';
 
     setGraphicDesignCarouselPosition(index + 1, false);
+    const activeItem = graphicDesignData[currentGraphicDesignIndex];
+    if (activeItem) {
+      trackGA4PageView(`/project/graphic-design/${activeItem.id}`, `Portfolio Abel - Graphic Design: ${activeItem.title}`);
+    }
   }
 
   // 1. Klik masing-masing dari 3 kartu Graphic Design (tanpa ripple agar overflow: visible & shadow asli terjaga)
@@ -2145,6 +2218,10 @@ document.addEventListener('DOMContentLoaded', () => {
     groupWorksCarouselAnimating = true;
     currentGroupWorksIndex = (currentGroupWorksIndex + direction + GROUP_WORKS_SLIDE_COUNT) % GROUP_WORKS_SLIDE_COUNT;
     setGroupWorksCarouselPosition(groupWorksCarouselPos + direction, true);
+    const activeItem = groupWorksData[currentGroupWorksIndex];
+    if (activeItem) {
+      trackGA4PageView(`/project/group-works/${activeItem.id}`, `Portfolio Abel - Group Works: ${activeItem.title}`);
+    }
     clearTimeout(groupWorksCarouselSafetyTimer);
     groupWorksCarouselSafetyTimer = setTimeout(finishGroupWorksSlide, 700);
   }
@@ -2172,6 +2249,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnGroupWorksBackHeart) btnGroupWorksBackHeart.style.display = 'none';
 
     setGroupWorksCarouselPosition(index + 1, false);
+    const activeItem = groupWorksData[currentGroupWorksIndex];
+    if (activeItem) {
+      trackGA4PageView(`/project/group-works/${activeItem.id}`, `Portfolio Abel - Group Works: ${activeItem.title}`);
+    }
   }
 
   // 1. Klik masing-masing dari 3 kartu Group Works (tanpa ripple agar overflow: visible & shadow asli terjaga)
