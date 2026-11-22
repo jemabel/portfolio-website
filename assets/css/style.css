@@ -2539,10 +2539,10 @@ body.has-blurred-bg #polka-canvas,
 /* Area Abu-abu Placeholder / Status Kamera */
 .photobooth-placeholder {
   position: absolute;
-  left: 4.6%;
-  top: 3.8%;
-  width: 89.4%;
-  height: 71.2%;
+  left: 3.4%;
+  top: 3.4%;
+  width: 92.2%;
+  height: 76.2%;
   background-color: #999999;
   border-radius: 4px;
   display: flex;
@@ -2580,10 +2580,10 @@ body.has-blurred-bg #polka-canvas,
 /* Live Video Clipper: Memotong Video & Pose Abel Persis di Area Dalam Bingkai Kamera */
 .photobooth-video-clipper {
   position: absolute;
-  left: 4.6%;
-  top: 3.8%;
-  width: 89.4%;
-  height: 71.2%;
+  left: 3.4%;
+  top: 3.4%;
+  width: 92.2%;
+  height: 76.2%;
   overflow: hidden;
   border-radius: 4px;
   z-index: 2;
