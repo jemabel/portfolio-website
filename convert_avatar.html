@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<body>
+<canvas id="c"></canvas>
+<script>
+window.onload = async () => {
+  const img = new Image();
+  img.src = 'assets/image/about_avatar.png';
+  await img.decode();
+  const c = document.getElementById('c');
+  c.width = img.width;
+  c.height = img.height;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img, 0, 0);
+
+  const imgData = ctx.getImageData(0, 0, c.width, c.height);
+  const data = imgData.data;
+  const w = c.width;
+  const h = c.height;
+
+  // Flood fill from all 4 borders for pixels close to #F9F5ED (R:249, G:245, B:237)
+  const isCream = (idx) => {
+    const r = data[idx];
+    const g = data[idx+1];
+    const b = data[idx+2];
+    // cream is around (249, 245, 237)
+    return Math.abs(r - 249) < 18 && Math.abs(g - 245) < 18 && Math.abs(b - 237) < 18;
+  };
+
+  const visited = new Uint8Array(w * h);
+  const queue = [];
+
+  // push border pixels that are cream
+  for (let x = 0; x < w; x++) {
+    queue.push(x, 0);
+    queue.push(x, h - 1);
+  }
+  for (let y = 0; y < h; y++) {
+    queue.push(0, y);
+    queue.push(w - 1, y);
+  }
+
+  while (queue.length > 0) {
+    const y = queue.pop();
+    const x = queue.pop();
+    const pos = y * w + x;
+    if (x < 0 || x >= w || y < 0 || y >= h || visited[pos]) continue;
+    visited[pos] = 1;
+
+    const idx = pos * 4;
+    if (isCream(idx)) {
+      data[idx + 3] = 0; // Transparent
+      queue.push(x + 1, y, x - 1, y, x, y + 1, x, y - 1);
+    }
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+  window.resultDataURL = c.toDataURL('image/png');
+  document.body.setAttribute('data-done', 'true');
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,3288 @@
+/* ==========================================================
+   PORTFOLIO ABEL - HOMEPAGE STYLESHEET
+   Accurately replicates the user's authentic hand-crafted artwork.
+   Only polka dots in the background move.
+   ========================================================== */
+
+@font-face {
+  font-family: 'Baby Doll';
+  src: local('Baby Doll'),
+       local('BabyDoll'),
+       url('../fonts/BabyDoll.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-cream: #F9F5ED;
+  --color-charcoal: #222222;
+  --color-nav-active-bg: #353535;
+  --color-nav-active-text: #F9F5ED;
+  --color-blue-primary: #253FE6;
+  --color-pink-btn: #EB0077;
+  --color-star-yellow: #FFE600;
+  --font-heading: 'Fredoka', 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: 'Baby Doll', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* Custom Sun Cursor (Ukuran Normal, Tidak Besar-Kecil) */
+  --cursor-sun: url('../image/sun_cursor_32.png') 16 16, auto;
+
+  /* Custom Magnifying Glass Cursor — khusus halaman Project */
+  --cursor-kaca: url('../image/cursor-kaca-32.png') 16 16, zoom-in;
+}
+
+@supports (cursor: -webkit-image-set(url('../image/sun_cursor_32.png') 1x, url('../image/sun_cursor_64.png') 2x)) {
+  :root {
+    --cursor-sun: -webkit-image-set(url('../image/sun_cursor_32.png') 1x, url('../image/sun_cursor_64.png') 2x) 16 16, auto;
+    --cursor-kaca: -webkit-image-set(url('../image/cursor-kaca-32.png') 1x, url('../image/cursor-kaca-64.png') 2x) 16 16, zoom-in;
+  }
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+  user-select: none;
+  cursor: var(--cursor-sun);
+}
+
+/* Global Cursor Uniformity (Ukuran normal, tidak berubah besar-kecil pada tombol/link) */
+button, a, [role="button"], input, select, textarea,
+.nav-btn, .project-card, .artwork-card, .about-pill-btn, .logo-link,
+.btn-heart-back, .sound-btn, .modal-close-btn, .about-avatar-frame {
+  cursor: var(--cursor-sun) !important;
+}
+
+/* ==========================================================
+   LAYER 1 (Background): Floating Polka Dots Canvas
+   ========================================================== */
+#polka-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: auto;
+  cursor: var(--cursor-sun);
+  filter: blur(0px);
+  transform: scale(1);
+  transition: filter 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.45s ease;
+  will-change: filter, transform;
+}
+
+/* Background "rada blur" saat membuka menu About Me, Project, Playground, Contact Me */
+body.has-blurred-bg #polka-canvas,
+#polka-canvas.is-blurred {
+  filter: blur(10px);
+  transform: scale(1.03);
+}
+
+/* Top Layer: Cursor Glitter Canvas (Hanya efek visual, pointer-events none) */
+#glitter-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999999;
+  pointer-events: none;
+}
+
+/* Main Container */
+.app-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ==========================================================
+   TOP NAVIGATION BAR
+   ========================================================== */
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 44px;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+/* Top-Left: Jemabel Logo */
+.logo-link {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logo-link:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+
+.logo-link:active {
+  transform: scale(0.96) rotate(1deg);
+}
+
+.logo-img {
+  display: block;
+  height: 48px;
+  width: auto;
+  pointer-events: none;
+}
+
+/* Top-Right: Authentic Reference Buttons */
+.nav-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.15vw, 16px);
+  list-style: none;
+}
+
+.nav-item {
+  display: inline-block;
+}
+
+/* Button Base with Tactile Press Effect */
+.nav-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  position: relative;
+  border-radius: 9999px;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+              filter 0.15s ease,
+              background-color 0.25s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hover Effect */
+.nav-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* Active / Pressed Effect */
+.nav-btn:active, .nav-btn.pressed {
+  transform: translateY(2px) scale(0.96);
+}
+
+.nav-btn.is-active {
+  filter: none;
+}
+
+/* ==========================================================
+   HAND-DRAWN NAVIGATION BAR BUTTONS (new-menu-bar-handwriting-*.png)
+   Uses the exact hand-drawn shapes and Baby Doll typography from reference.
+   ========================================================== */
+
+/* HOME BUTTON TWO-STATE */
+.nav-btn-home {
+  border-radius: 0;
+  background-color: transparent;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.home-img {
+  display: block;
+  width: auto;
+  height: 41px;
+  pointer-events: none;
+  user-select: none;
+  flex-shrink: 0;
+  -webkit-user-drag: none;
+}
+
+/* Default: show filled house (active on home page) */
+.nav-btn-home .home-filled {
+  display: block;
+}
+.nav-btn-home .home-outline {
+  display: none;
+}
+
+/* When home is NOT active (any other nav item is active), show outline house */
+.nav-btn-home.is-inactive .home-filled {
+  display: none;
+}
+.nav-btn-home.is-inactive .home-outline {
+  display: block;
+}
+
+/* ── HAND-DRAWN PILL BUTTONS (About Me, Project, Playground, Contact Me!) ── */
+.nav-btn-pill.nav-btn-hand,
+.nav-btn-pill.nav-btn-hand.is-active {
+  height: auto;
+  padding: 0;
+  border: none !important;
+  border-radius: 0;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  font-family: 'Baby Doll', var(--font-body);
+}
+
+.nav-hand-img {
+  display: block;
+  height: 41px;
+  width: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.nav-btn-hand .nav-hand-default {
+  display: block;
+}
+
+.nav-btn-hand .nav-hand-active {
+  display: none;
+}
+
+.nav-btn-hand.is-active .nav-hand-default {
+  display: none;
+}
+
+.nav-btn-hand.is-active .nav-hand-active {
+  display: block;
+}
+
+/* ==========================================================
+   SLIDES VIEWPORT & PAGE TRANSITIONS
+   ========================================================== */
+.slides-viewport {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.slide-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.45s ease,
+              visibility 0.65s;
+}
+
+/* SLIDE 1: HOME PAGE */
+.slide-home {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  transform: translateX(0) scale(1);
+}
+
+.slide-home.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: none;
+  transform: translateX(0) scale(1);
+}
+
+.slide-home.slide-exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-120px) scale(0.94);
+}
+
+.character-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.character-img {
+  display: block;
+  height: 69vh;
+  width: auto;
+  max-width: 86vw;
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Bubble "Welcome!" (kiri atas, di bawah logo) */
+.welcome-bubble {
+  position: absolute;
+  left: clamp(18px, 5.5vw, 90px);
+  top: clamp(90px, 16vh, 150px);
+  width: clamp(170px, 25vw, 360px);
+  z-index: 2;
+  pointer-events: none;
+  transform-origin: 82% 88%; /* titik ekor bubble */
+  opacity: 0;
+}
+
+.slide-home.is-active .welcome-bubble {
+  animation: welcomePopIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s both;
+}
+
+.welcome-bubble-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 82% 88%;
+  user-select: none;
+  -webkit-user-drag: none;
+  animation: welcomeFloat 3.6s ease-in-out 1.05s infinite;
+}
+
+@keyframes welcomePopIn {
+  0%   { opacity: 0; transform: scale(0.3) rotate(-14deg); }
+  60%  { opacity: 1; transform: scale(1.08) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes welcomeFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  25%      { transform: translateY(-7px) rotate(-2.5deg) scale(1.02); }
+  50%      { transform: translateY(-11px) rotate(1deg) scale(1.01); }
+  75%      { transform: translateY(-4px) rotate(2.5deg) scale(1.02); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-home.is-active .welcome-bubble { animation: none; opacity: 1; }
+  .welcome-bubble-img { animation: none; }
+}
+
+/* SLIDE 2: ABOUT ME PAGE */
+.slide-about {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transform: translateX(120px) scale(0.96);
+}
+
+.slide-about.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+}
+
+.slide-about.slide-exit,
+.slide-about.slide-exit-right {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(120px) scale(0.96);
+}
+
+.slide-about.slide-exit-left {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-120px) scale(0.96);
+}
+
+/* SLIDE 3: PROJECT PAGE */
+.slide-project {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transform: translateX(120px) scale(0.96);
+}
+
+.slide-project.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+  /* Kaca pembesar cursor khusus halaman Project */
+  cursor: var(--cursor-kaca) !important;
+}
+
+/* Terapkan cursor kaca ke semua elemen di dalam halaman Project */
+.slide-project.is-active *,
+.slide-project.is-active button,
+.slide-project.is-active .project-card {
+  cursor: var(--cursor-kaca) !important;
+}
+
+.slide-project.slide-exit,
+.slide-project.slide-exit-right {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(120px) scale(0.96);
+}
+
+.slide-project.slide-exit-left {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-120px) scale(0.96);
+}
+
+/* SLIDE 4: ILLUSTRATION DETAIL PAGE */
+.slide-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transform: translateX(120px) scale(0.96);
+}
+
+.slide-illustration.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+}
+
+.slide-illustration.slide-exit,
+.slide-illustration.slide-exit-right {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(120px) scale(0.96);
+}
+
+.slide-illustration.slide-exit-left {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-120px) scale(0.96);
+}
+
+/* About Layout Container */
+.about-container {
+  position: relative;
+  width: 100%;
+  max-width: 1240px;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(36px, 4.5vw, 76px);
+  padding: 85px 44px 28px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Left Column: Avatar (Transparent PNG foto abel.png) */
+.about-avatar-col {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-avatar-frame {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.about-avatar-frame:hover {
+  transform: scale(1.025) rotate(-0.5deg);
+}
+
+.about-avatar-frame:active {
+  transform: scale(0.97) rotate(0.5deg);
+}
+
+.about-avatar-img {
+  grid-area: 1 / 1;
+  display: block;
+  width: clamp(330px, 35vw, 470px);
+  max-height: 77vh;
+  height: auto;
+  aspect-ratio: 1753 / 2130;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.08));
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 0.36s cubic-bezier(0.25, 0.8, 0.25, 1),
+              transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.about-avatar-img.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Layer & Animasi Sparkle Bintang Magical di Sekitar Foto About Me */
+.about-sparkle-layer {
+  grid-area: 1 / 1;
+  position: absolute;
+  inset: -8%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 5;
+}
+
+.about-sparkle-star {
+  position: absolute;
+  left: var(--sx, 50%);
+  top: var(--sy, 50%);
+  width: var(--ssize, 22px);
+  height: var(--ssize, 22px);
+  color: var(--scolor, #ffeb97);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  filter: drop-shadow(0 0 6px var(--sglow, rgba(255, 235, 151, 0.85)));
+  animation: aboutSparklePop var(--sdur, 680ms) cubic-bezier(0.22, 1, 0.36, 1) var(--sdelay, 0ms) forwards;
+}
+
+.about-sparkle-star svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes aboutSparklePop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+  }
+  38% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--sdx, 0px) * 0.55), calc(-50% + var(--sdy, 0px) * 0.55)) scale(1.18) rotate(35deg);
+  }
+  72% {
+    opacity: 0.92;
+    transform: translate(calc(-50% + var(--sdx, 0px) * 0.88), calc(-50% + var(--sdy, 0px) * 0.88)) scale(0.92) rotate(72deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--sdx, 0px)), calc(-50% + var(--sdy, 0px))) scale(0) rotate(110deg);
+  }
+}
+
+/* Right Column: Bio Content */
+.about-content-col {
+  flex: 1 1 520px;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about-heading-img-wrap {
+  margin: 0 0 14px -2.2%;
+  padding: 0;
+  line-height: 0;
+  width: clamp(290px, 38vw, 495px);
+  max-width: 100%;
+}
+
+.about-heading-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2384 / 753;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.about-greeting {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 600;
+  color: var(--color-blue-primary);
+  line-height: 1.2;
+  margin-bottom: 2px;
+  letter-spacing: -0.5px;
+}
+
+.about-name {
+  font-family: var(--font-heading);
+  font-size: clamp(52px, 6vw, 78px);
+  font-weight: 700;
+  color: var(--color-blue-primary);
+  line-height: 1.04;
+  margin-bottom: 16px;
+  letter-spacing: -1.2px;
+}
+
+.about-bio {
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.35vw, 16.5px);
+  line-height: 1.58;
+  color: #353535;
+  font-weight: 500;
+  margin-bottom: 22px;
+  max-width: 580px;
+}
+
+/* 3 Pill Action Buttons (Education, Experience, Skills)
+   Inactive/Unselected (Default): Background #ffeb97 (kuning), Text & Icon #ec008c (pink)
+   Active/Selected (Saat diklik): Background #ec008c (pink), Text & Icon #ffeb97 (kuning) */
+.about-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.about-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 24px;
+  background-color: #ffeb97; /* Kuning (inactive/unselected) */
+  color: #ec008c; /* Pink */
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-heading);
+  font-size: 16.5px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  box-shadow: 0 4px 14px rgba(255, 235, 151, 0.45);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.18s ease,
+              background-color 0.2s ease,
+              color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.about-pill-btn .btn-icon {
+  display: block;
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  stroke: #ec008c;
+  transition: stroke 0.2s ease;
+}
+
+.about-pill-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 7px 18px rgba(236, 0, 140, 0.22);
+}
+
+.about-pill-btn:active,
+.about-pill-btn.is-pressed {
+  transform: translateY(2px) scale(0.96);
+  box-shadow: 0 2px 6px rgba(236, 0, 140, 0.2);
+}
+
+/* State Aktif saat tombol diklik:
+   Background #ec008c (pink), Teks & Ikon #ffeb97 (kuning) */
+.about-pill-btn.is-active,
+.about-pill-btn.is-selected {
+  background-color: #ec008c;
+  color: #ffeb97;
+  box-shadow: 0 4px 14px rgba(236, 0, 140, 0.28);
+}
+
+.about-pill-btn.is-active .btn-icon,
+.about-pill-btn.is-selected .btn-icon {
+  stroke: #ffeb97;
+}
+
+/* ==========================================================
+   CONTENT CONTAINER (#ec008c) WITH SCROLL INDICATOR
+   Tulisan tetap di dalam kotak, tidak keluar (sesuai permintaan user)
+   ========================================================== */
+.about-yellow-card {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  background-color: #ec008c;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(236, 0, 140, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.about-card-scroll {
+  position: relative;
+  width: 100%;
+  max-height: 275px;
+  min-height: 245px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px 26px 30px 26px;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+/* About Panels visibility */
+.about-panel {
+  display: none;
+  animation: fadeInTab 0.22s ease-out;
+}
+
+.about-panel.is-active {
+  display: block;
+}
+
+@keyframes fadeInTab {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Scrollbar dalam kotak pink */
+.about-card-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.about-card-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 235, 151, 0.2);
+  border-radius: 9999px;
+  margin: 10px 0;
+}
+
+.about-card-scroll::-webkit-scrollbar-thumb {
+  background: #ffeb97;
+  border-radius: 9999px;
+}
+
+.about-card-scroll::-webkit-scrollbar-thumb:hover {
+  background: #f9f5ed;
+}
+
+/* Indikator scroll di dasar kotak */
+.scroll-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 8px 16px 6px;
+  background: linear-gradient(to top, rgba(236, 0, 140, 0.98) 60%, rgba(236, 0, 140, 0));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.scroll-indicator.is-hidden {
+  opacity: 0;
+}
+
+.scroll-hint-text {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffeb97;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.scroll-hint-arrow {
+  color: #ffeb97;
+  font-size: 13px;
+  font-weight: 900;
+  animation: bounceHint 1.2s infinite;
+}
+
+@keyframes bounceHint {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+/* ==========================================================
+   TIMELINE STYLES (Sesuai referensi tuker-warna-dan-tulisan-tangan-*.png)
+   ========================================================== */
+.timeline-wrap {
+  position: relative;
+  padding-left: 28px;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 10px;
+  bottom: 12px;
+  left: 5.5px;
+  width: 2.5px;
+  background-color: #ffeb97;
+  border-radius: 2px;
+}
+
+.timeline-group {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.timeline-group:last-child {
+  margin-bottom: 4px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -28px;
+  top: 3px;
+  width: 14px;
+  height: 14px;
+  background-color: #ffeb97;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #ec008c;
+}
+
+.timeline-category {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  color: #ffeb97;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.timeline-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline-entry {
+  font-family: var(--font-body);
+  color: #f9f5ed;
+  line-height: 1.45;
+}
+
+.timeline-entry + .timeline-entry {
+  margin-top: 10px;
+}
+
+.timeline-year {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #f9f5ed;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.timeline-desc {
+  font-size: 14px;
+  font-weight: 400;
+  color: #f9f5ed;
+  display: block;
+  line-height: 1.45;
+}
+
+/* Skills Content Grid within Card */
+.skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skills-category-title {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffeb97;
+  margin-bottom: 6px;
+}
+
+.skills-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tag {
+  background: rgba(255, 235, 151, 0.18);
+  color: #f9f5ed;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 235, 151, 0.3);
+}
+
+/* Staggered entrance animations when slide becomes active */
+.slide-about.is-active .about-avatar-frame {
+  animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.slide-about.is-active .about-heading-img-wrap,
+.slide-about.is-active .about-greeting {
+  animation: fadeInUp 0.45s ease 0.1s both;
+}
+
+.slide-about.is-active .about-name {
+  animation: fadeInUp 0.45s ease 0.16s both;
+}
+
+.slide-about.is-active .about-bio {
+  animation: fadeInUp 0.45s ease 0.22s both;
+}
+
+.slide-about.is-active .about-actions-group {
+  animation: fadeInUp 0.45s ease 0.28s both;
+}
+
+.slide-about.is-active .about-yellow-card {
+  animation: fadeInUp 0.45s ease 0.34s both;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================
+   PROJECT PAGE STYLES (Sesuai Referensi Gambar Pengguna)
+   ========================================================== */
+.project-container {
+  position: relative;
+  width: 100%;
+  max-width: 1320px;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(90px, 12vh, 120px) clamp(24px, 4.5vw, 64px) clamp(30px, 5vh, 50px);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(320px, 1fr));
+  grid-template-rows: repeat(2, minmax(150px, clamp(160px, 21vh, 215px)));
+  column-gap: clamp(48px, 6vw, 92px);
+  row-gap: clamp(28px, 3.8vh, 44px);
+  width: 100%;
+  max-width: 1260px;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+
+/* 4 Tombol Project: Graphic design, Illustration, 3D Modelling, Group Works */
+.project-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #8cedda;
+  border-radius: clamp(30px, 3.5vw, 42px);
+  border: none;
+  cursor: pointer;
+  padding: 24px 36px;
+  height: 100%;
+  width: 100%;
+  text-decoration: none;
+  user-select: none;
+  box-sizing: border-box;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+
+  /* Default state: Terlihat blur seperti instruksi user */
+  filter: blur(8px);
+  opacity: 0.88;
+  transform: scale(1);
+  transition: filter 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+              transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+              opacity 0.35s ease,
+              box-shadow 0.35s ease;
+  box-shadow: 0 10px 28px rgba(140, 237, 218, 0.32);
+}
+
+/* Tulisan Typography Krayon Tulisan Tangan pada Tombol Project (Mengikuti Karakter "Hii, I'm Abel Jemima") */
+.project-card-title {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 700;
+  color: #ec008c;
+  text-align: center;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 0.3s ease;
+}
+
+.project-crayon-svg {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  pointer-events: none;
+  user-select: none;
+  overflow: visible;
+}
+
+.project-crayon-svg-2line {
+  height: clamp(82px, 13.5vh, 130px);
+  max-width: 82%;
+}
+
+.project-crayon-svg-1line {
+  height: clamp(48px, 8.2vh, 78px);
+  max-width: 88%;
+}
+
+.project-crayon-stroke {
+  fill: none;
+  stroke: #ec008c;
+  stroke-width: 15.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.project-crayon-chisel {
+  fill: none;
+  stroke: #ec008c;
+  stroke-width: 11;
+  stroke-linecap: square;
+  stroke-linejoin: round;
+  transform: translate(2.2px, -0.8px);
+}
+
+.project-crayon-fill {
+  fill: #ec008c;
+  stroke: #ec008c;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+
+/* ==========================================================
+   BLUR & SHARP HOVER INTERACTION:
+   "tombol-tombol tersebut terlihat blur, tetapi jika kursor
+    mengarah ke salah satu tombol, maka tombol akan terlihat jelas
+    dan tidak blur. tetapi jika kursor mengarah ke salah satu tombol,
+    maka yang lainnya terlihat blur seperti yang saya perlihatkan
+    dalam gambar."
+   ========================================================== */
+/* Saat cursor masuk ke area grid, tombol lain yang tidak dihover makin blur */
+.project-grid:hover .project-card,
+.project-grid.has-focused-card .project-card {
+  filter: blur(14px);
+  opacity: 0.7;
+  transform: scale(0.985);
+}
+
+/* Tombol yang ditunjuk / di-hover menjadi JERNIH, JELAS, & TIDAK BLUR */
+.project-grid .project-card:hover,
+.project-grid .project-card:focus-visible,
+.project-grid .project-card.is-focused {
+  filter: blur(0px) !important;
+  opacity: 1 !important;
+  transform: scale(1.028) !important;
+  z-index: 5;
+  box-shadow: 0 16px 40px rgba(140, 237, 218, 0.6),
+              0 6px 14px rgba(236, 0, 140, 0.12) !important;
+}
+
+.project-card:active {
+  transform: scale(0.98) !important;
+}
+
+/* Entrance animation for project cards when entering page */
+.slide-project.is-active .project-card:nth-child(1) {
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.08s both;
+}
+.slide-project.is-active .project-card:nth-child(2) {
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.14s both;
+}
+.slide-project.is-active .project-card:nth-child(3) {
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.20s both;
+}
+.slide-project.is-active .project-card:nth-child(4) {
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.26s both;
+}
+
+/* Responsive Grid untuk Tablet & Mobile */
+@media (max-width: 900px) {
+  .project-container {
+    padding: 90px 24px 30px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, minmax(115px, 140px));
+    column-gap: 0;
+    row-gap: 18px;
+    max-width: 440px;
+  }
+
+  .project-card {
+    border-radius: 26px;
+    filter: blur(6px);
+    padding: 18px 24px;
+  }
+
+  .project-card-title {
+    font-size: clamp(24px, 5.5vw, 30px);
+  }
+
+  .project-crayon-svg-2line {
+    height: clamp(68px, 11vh, 92px);
+    max-width: 80%;
+  }
+
+  .project-crayon-svg-1line {
+    height: clamp(40px, 6.8vh, 56px);
+    max-width: 86%;
+  }
+
+  .project-grid:hover .project-card,
+  .project-grid.has-focused-card .project-card {
+    filter: blur(10px);
+  }
+}
+
+/* ==========================================================
+   ILLUSTRATION DETAIL PAGE STYLES (Sesuai Referensi Gambar Pengguna)
+   - Kotak dengan opacity 85% untuk menghalangi polkadot
+   - Scroll indicator di dalam kotak
+   - Tombol bentuk hati di bawah kiri untuk kembali ke Project
+   ========================================================== */
+.illustration-page-container {
+  position: relative;
+  width: 93vw;
+  max-width: 1680px;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(72px, 10.5vh, 102px) 0 14px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Kotak Tengah: Opacity 85%, melebar sesuai layar seperti contoh gambar */
+.illustration-stage-card {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  background-color: rgba(249, 245, 237, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: clamp(28px, 3.2vw, 42px);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(236, 0, 140, 0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  height: clamp(440px, 68.5vh, 720px);
+  padding: 0;
+  box-sizing: border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.illustration-stage-header {
+  padding: clamp(18px, 2.8vh, 30px) clamp(28px, 4.6vw, 64px) clamp(2px, 0.6vh, 8px);
+  flex-shrink: 0;
+}
+
+.illustration-title {
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 4.4vw, 56px);
+  font-weight: 700;
+  color: #ea138c;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* 4 Kartu Ilustrasi: Besar, memenuhi layar, dan berjarak rapat identik dengan 3D Modelling & contoh gambar */
+.illustration-stage-card.illustration-detail-view {
+  overflow: hidden;
+}
+
+.illustration-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  padding: 0 clamp(14px, 2.2vw, 32px) clamp(8px, 1.5vh, 18px);
+  width: 100%;
+  margin: 0 auto;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-items: center;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* Setiap Kartu Karya Seni: Ukuran besar mengikuti layar, aspect-ratio asli & shadow asli terjaga 100% */
+.artwork-card,
+.artwork-card:hover,
+.artwork-card:focus-visible,
+.artwork-card:active {
+  position: relative;
+  width: 118%;
+  max-width: none;
+  aspect-ratio: 1481 / 1708;
+  margin: -4% -9%;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible !important;
+  filter: none !important;
+  box-shadow: none !important;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.artwork-card:hover,
+.artwork-card:focus-visible {
+  transform: translateY(-6px);
+  z-index: 2;
+}
+
+.artwork-card:active {
+  transform: translateY(-2px);
+}
+
+.artwork-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================
+   DETAIL VIEW (Sesuai isi-portfolio-illustration-*)
+   ========================================================== */
+.illustration-stage-card.illustration-detail-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 3vh, 32px) clamp(24px, 3.5vw, 48px);
+  position: relative;
+}
+
+/* Close Button X (Putih dengan lingkaran dan tanda X pink #ea138c) */
+.btn-detail-close {
+  position: absolute;
+  top: clamp(18px, 2.8vh, 32px);
+  right: clamp(22px, 3.2vw, 42px);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2.5px solid #ea138c;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(234, 19, 140, 0.22);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.2s ease,
+              border-color 0.2s ease;
+  z-index: 25;
+  pointer-events: auto;
+}
+
+/* Tombol X tetap diam di tempatnya (tidak membesar/mengecil/bergeser saat ditekan) */
+.btn-detail-close:hover {
+  background-color: #fff0f7;
+  border-color: #ea138c;
+}
+
+.btn-detail-close:active {
+  background-color: #ffe0ef;
+}
+
+/* Navigasi Hati (Posisi Tetap di Ujung Kiri & Kanan dengan warna #ea138c) */
+.btn-detail-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 30;
+  pointer-events: auto;
+  outline: none;
+  box-shadow: none;
+  width: 44px;
+  height: 44px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-detail-nav-prev {
+  left: clamp(20px, 2.5vw, 32px);
+}
+
+.btn-detail-nav-next {
+  right: clamp(20px, 2.5vw, 32px);
+}
+
+.pink-heart-nav-svg {
+  display: block;
+  width: clamp(38px, 3.2vw, 44px);
+  height: clamp(38px, 3.2vw, 44px);
+  aspect-ratio: 1 / 1;
+  fill: #EA138C;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-detail-nav:hover .pink-heart-nav-svg {
+  transform: scale(1.14);
+}
+
+.btn-detail-nav:active .pink-heart-nav-svg {
+  transform: scale(0.92);
+}
+
+/* Carousel: viewport menutupi seluruh kartu, track bergeser horizontal hanya saat tombol ditekan */
+.illus-carousel-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.illus-carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transform: translateX(0);
+  will-change: transform;
+}
+
+/* Setiap slide = satu karya (layout 2 kolom gambar + teks) */
+.illustration-detail-content {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(20px, 3vh, 32px) clamp(64px, 6.5vw, 92px);
+  box-sizing: border-box;
+}
+
+.illustration-detail-media {
+  flex: 1 1 48%;
+  height: 100%;
+  max-height: calc(clamp(440px, 68vh, 660px) - 54px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-detail-img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.illustration-detail-info {
+  flex: 1 1 52%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 4px;
+  text-align: left;
+}
+
+.illustration-detail-title {
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 700;
+  color: #252525;
+  margin: 0 0 clamp(12px, 2vh, 20px);
+  line-height: 1.2;
+}
+
+.illustration-detail-desc {
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.2vw, 16px);
+  color: #383838;
+  line-height: 1.68;
+  margin: 0;
+  max-width: 530px;
+}
+
+/* Tombol External Link Instagram khusus Project Byurger */
+.byurger-ig-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: clamp(14px, 2.2vh, 22px);
+  padding: 9px 20px;
+  border-radius: 999px;
+  background-color: #ea138c;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: clamp(13.5px, 1.1vw, 15px);
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(234, 19, 140, 0.28);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.2s ease,
+              box-shadow 0.2s ease;
+  cursor: pointer;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.byurger-ig-btn:hover {
+  background-color: #d4107e;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 18px rgba(234, 19, 140, 0.38);
+}
+
+.byurger-ig-btn:active {
+  transform: scale(0.97);
+}
+
+.byurger-ig-icon {
+  flex-shrink: 0;
+  display: block;
+}
+
+@keyframes fadeInPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Tombol Hati di Bawah Kiri (Balik ke Project / Grid) */
+.btn-heart-back {
+  align-self: flex-start;
+  margin-top: 10px;
+  margin-left: 2px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              filter 0.2s ease;
+}
+
+.heart-back-svg {
+  display: block;
+  transform: rotate(90deg);
+  transform-origin: center;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-heart-back:hover .heart-back-svg {
+  transform: rotate(90deg) scale(1.22);
+  filter: drop-shadow(0 4px 10px rgba(236, 0, 140, 0.35));
+}
+
+.btn-heart-back:hover {
+  transform: translateX(-3px);
+}
+
+.btn-heart-back:active {
+  transform: scale(0.94);
+}
+
+/* Tombol Navigasi ke Contact Me di Pojok Kanan Bawah Halaman Project & Detail Karya */
+.btn-project-contact {
+  position: absolute;
+  right: clamp(18px, 2.68vw, 40px);
+  bottom: clamp(52px, 7.2vh, 74px);
+  width: clamp(92px, 10vw, 142px);
+  aspect-ratio: 700 / 624;
+  background: transparent !important;
+  border: none !important;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  box-shadow: none !important;
+  filter: none !important;
+  overflow: visible !important;
+  z-index: 35;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-project-contact:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+
+.btn-project-contact:active {
+  transform: scale(0.96);
+}
+
+.btn-project-contact-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Artwork Lightbox Preview Modal */
+.artwork-modal {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 90vw;
+  max-height: 90vh;
+  outline: none;
+  z-index: 100;
+  margin: auto;
+}
+
+.artwork-modal[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1;
+}
+
+.modal-dialog-content {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg-cream);
+  border-radius: 24px;
+  padding: 24px;
+  max-width: min(860px, 86vw);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #353535;
+  background: #f9f5ed;
+  color: #353535;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  z-index: 3;
+}
+
+.modal-close-btn:hover {
+  background: #ec008c;
+  color: #fff;
+  border-color: #ec008c;
+  transform: rotate(90deg) scale(1.1);
+}
+
+.modal-img-wrap {
+  width: 100%;
+  max-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #111;
+  border: 3px solid #353535;
+}
+
+.modal-img {
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-title {
+  margin: 14px 0 2px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: #353535;
+  text-align: center;
+}
+
+/* Responsive Grid & Detail untuk Ilustrasi (4 Karya) */
+@media (max-width: 860px) {
+  .illustration-stage-card {
+    height: auto;
+    min-height: 440px;
+    border-radius: 26px;
+    padding-bottom: 20px;
+  }
+
+  .illustration-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 8px 20px 20px;
+    max-width: 480px;
+  }
+
+  .artwork-card,
+  .artwork-card:hover,
+  .artwork-card:focus-visible,
+  .artwork-card:active {
+    width: 106%;
+    max-width: 250px;
+    margin: -2% -3%;
+  }
+}
+
+/* ==========================================================
+   3D MODELLING PAGE STYLES (Sesuai Referensi isi-halaman-pertama-3d-modelling.png)
+   - Bentuk, proporsi, ukuran asli (1481 x 1708), skala, dan shadow asli aset
+     dipertahankan 100% tanpa diubah atau diperkecil.
+   ========================================================== */
+.modeling-stage-card {
+  overflow: visible;
+}
+
+.modeling-grid {
+  gap: 0;
+  padding: 0 clamp(14px, 2.2vw, 32px) clamp(8px, 1.5vh, 18px);
+  overflow: visible;
+}
+
+.modeling-artwork-card,
+.modeling-artwork-card:hover,
+.modeling-artwork-card:focus-visible,
+.modeling-artwork-card:active {
+  width: 118%;
+  max-width: none;
+  aspect-ratio: 1481 / 1708;
+  margin: -4% -9%;
+  overflow: visible !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+.modeling-artwork-card:hover,
+.modeling-artwork-card:focus-visible {
+  transform: translateY(-6px);
+  z-index: 2;
+}
+
+.modeling-artwork-card:active {
+  transform: translateY(-2px);
+}
+
+.modeling-artwork-card .artwork-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Detail View 3D Modelling (Gambar + Indikator Titik Angle di Bawah Gambar) */
+.modeling-detail-media {
+  flex-direction: column;
+  gap: clamp(14px, 2.2vh, 22px);
+}
+
+.modeling-detail-img-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-height: calc(clamp(440px, 68vh, 660px) - 110px);
+}
+
+.modeling-detail-img {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Topi 3D ditampilkan dalam proporsi kotak 1:1 sesuai referensi isi-penjelasan-3d-modelling-topi.png */
+.modeling-detail-img.is-square-crop {
+  width: clamp(230px, 29vw, 410px);
+  height: clamp(230px, 29vw, 410px);
+  max-height: calc(clamp(440px, 68vh, 660px) - 90px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Cheesecake, Dapur, Botol ditampilkan dalam proporsi 16:9 utuh sesuai referensi */
+.modeling-detail-img.is-landscape {
+  width: 100%;
+  max-width: clamp(300px, 38vw, 540px);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  max-height: calc(clamp(440px, 68vh, 660px) - 120px);
+  object-fit: cover;
+}
+
+/* Indikator titik pink di bawah gambar untuk berpindah angle render 3D */
+.modeling-angle-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 16px;
+}
+
+.modeling-angle-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background-color: #f49ac2;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  outline: none;
+}
+
+.modeling-angle-dot:hover {
+  transform: scale(1.18);
+  background-color: #ef5ba7;
+}
+
+.modeling-angle-dot.is-active {
+  background-color: #ea138c;
+}
+
+/* ==========================================================
+   GRAPHIC DESIGN PAGE STYLES (Sesuai Referensi halaman-graphic-design.png)
+   - Bentuk, proporsi, ukuran asli (2173 x 1708), skala, dan shadow asli aset
+     dipertahankan 100% tanpa diubah atau diperkecil.
+   ========================================================== */
+.graphic-design-stage-card {
+  overflow: visible;
+}
+
+.graphic-design-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  padding: 0 clamp(14px, 2.2vw, 32px) clamp(10px, 1.8vh, 20px);
+  overflow: visible;
+}
+
+.graphic-design-artwork-card,
+.graphic-design-artwork-card:hover,
+.graphic-design-artwork-card:focus-visible,
+.graphic-design-artwork-card:active {
+  width: 129%;
+  max-width: none;
+  aspect-ratio: 2173 / 1708;
+  margin: -3% -14.5%;
+  overflow: visible !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+.graphic-design-artwork-card:hover,
+.graphic-design-artwork-card:focus-visible {
+  transform: translateY(-6px);
+  z-index: 2;
+}
+
+.graphic-design-artwork-card:active {
+  transform: translateY(-2px);
+}
+
+.graphic-design-artwork-card .artwork-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Detail View Graphic Design (Proporsi Asli 1752x1537 & 1812x1312 Utuh Tanpa Crop) */
+.graphic-design-detail-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, clamp(300px, 35vw, 480px));
+  max-height: calc(clamp(440px, 68vh, 660px) - 105px);
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ==========================================================
+   GROUP WORKS PAGE STYLES (Sesuai Referensi halaman-group-works.png)
+   - Bentuk, proporsi, ukuran asli (2173 x 1928), skala, dan shadow asli aset
+     dipertahankan 100% tanpa diubah atau diperkecil.
+   ========================================================== */
+.group-works-stage-card {
+  overflow: visible;
+}
+
+.group-works-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  padding: 0 clamp(14px, 2.2vw, 32px) clamp(10px, 1.8vh, 20px);
+  overflow: visible;
+}
+
+.group-works-artwork-card,
+.group-works-artwork-card:hover,
+.group-works-artwork-card:focus-visible,
+.group-works-artwork-card:active {
+  width: 129%;
+  max-width: none;
+  aspect-ratio: 2173 / 1928;
+  margin: -5% -14.5%;
+  overflow: visible !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+.group-works-artwork-card:hover,
+.group-works-artwork-card:focus-visible {
+  transform: translateY(-6px);
+  z-index: 2;
+}
+
+.group-works-artwork-card:active {
+  transform: translateY(-2px);
+}
+
+.group-works-artwork-card .artwork-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Detail View Group Works (Proporsi Asli Utuh & Sejajar Presisi dengan Titik Karusel) */
+.group-works-detail-media {
+  align-items: center;
+  justify-content: center;
+}
+
+.group-works-detail-img-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.group-works-detail-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, clamp(300px, 36vw, 500px));
+  max-height: calc(clamp(440px, 68vh, 660px) - 105px);
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+  box-shadow: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Penyesuaian khusus gambar Double T agar tidak terlalu ke pinggir dan sejajar persis di tengah dengan titik karusel */
+[data-group-works-id="double-t"] .group-works-detail-img {
+  max-width: min(100%, clamp(260px, 31vw, 430px));
+  max-height: calc(clamp(440px, 68vh, 660px) - 120px);
+}
+
+/* Kompensasi margin transparan kanan pada asset-double-t-2.png (area gambar 2553px dari lebar kanvas 3000px) agar visual es krim tepat sejajar dengan titik karusel */
+[data-group-works-id="double-t"] .group-works-detail-img.is-double-t-img-2 {
+  transform: translateX(7.45%);
+}
+
+@media (max-width: 860px) {
+  .modeling-artwork-card,
+  .modeling-artwork-card:hover,
+  .modeling-artwork-card:focus-visible,
+  .modeling-artwork-card:active {
+    width: 106%;
+    max-width: 250px;
+    margin: -2% -3%;
+  }
+
+  .graphic-design-grid,
+  .group-works-grid {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 8px 14px 20px;
+    max-width: 100%;
+  }
+
+  .graphic-design-artwork-card,
+  .graphic-design-artwork-card:hover,
+  .graphic-design-artwork-card:focus-visible,
+  .graphic-design-artwork-card:active,
+  .group-works-artwork-card,
+  .group-works-artwork-card:hover,
+  .group-works-artwork-card:focus-visible,
+  .group-works-artwork-card:active {
+    width: 122%;
+    max-width: none;
+    margin: -2% -11%;
+  }
+}
+
+@media (max-width: 768px) {
+  .illustration-page-container {
+    padding: 85px 16px 14px;
+  }
+
+  .illustration-stage-card.illustration-detail-view {
+    padding: 24px 14px;
+  }
+
+  .illustration-detail-content {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 56px 52px 16px;
+    overflow-y: auto;
+  }
+
+  .illustration-detail-media {
+    flex: 0 0 auto;
+    max-height: 230px;
+    width: 100%;
+  }
+
+  .poster-detail-img {
+    max-height: 230px;
+  }
+
+  .modeling-detail-img.is-square-crop {
+    width: 190px;
+    height: 190px;
+  }
+
+  .modeling-detail-img.is-landscape {
+    max-width: 280px;
+    max-height: 170px;
+  }
+
+  .graphic-design-detail-img,
+  .group-works-detail-img {
+    max-width: 240px;
+    max-height: 190px;
+  }
+
+  .illustration-detail-info {
+    flex: 1 1 auto;
+    padding: 0;
+    text-align: center;
+  }
+
+  .illustration-detail-title {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .illustration-detail-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+
+  .byurger-ig-btn {
+    align-self: center;
+    margin-top: 12px;
+  }
+
+  .pink-heart-nav-svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ==========================================================
+   AUDIO CONTROLS (Corner Speaker Icon — Tanpa Kapsul, Tanpa Border, Tanpa Background)
+   ========================================================== */
+.bottom-controls {
+  position: fixed;
+  bottom: clamp(14px, 2.6vh, 24px);
+  right: clamp(18px, 2.4vw, 30px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  z-index: 40;
+}
+
+.sound-btn {
+  position: relative;
+  width: clamp(36px, 3.85vw, 46px);
+  aspect-ratio: 314 / 294;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0;
+  box-shadow: none !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease;
+}
+
+.sound-btn:hover {
+  transform: scale(1.08);
+  box-shadow: none !important;
+}
+
+.sound-btn:active {
+  transform: scale(0.94);
+  box-shadow: none !important;
+}
+
+.sound-icon-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.sound-btn .sound-icon-on {
+  display: block;
+}
+
+.sound-btn .sound-icon-off {
+  display: none;
+  /* Menjaga ukuran dan posisi badan speaker 100% identik saat berganti antara Sound On dan Sound Off */
+  transform: translate(2.8%, 3.5%) scale(0.903);
+  transform-origin: center center;
+}
+
+.sound-btn.is-muted .sound-icon-on {
+  display: none;
+}
+
+.sound-btn.is-muted .sound-icon-off {
+  display: block;
+}
+
+/* ==========================================================
+   RESPONSIVE DESIGN
+   ========================================================== */
+@media (max-width: 960px) {
+  .navbar {
+    padding: 16px 24px;
+  }
+  .logo-img {
+    height: 40px;
+  }
+  .nav-group {
+    gap: 8px;
+  }
+  .home-img,
+  .nav-hand-img,
+  .btn-art {
+    height: 34px;
+  }
+  .btn-art.home-art {
+    height: 25px;
+  }
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 85px;
+    gap: 24px;
+    align-items: center;
+  }
+  .about-content-col {
+    align-items: center;
+    width: 100%;
+  }
+  .about-actions-group {
+    justify-content: center;
+  }
+  .about-avatar-img {
+    max-width: 300px;
+    max-height: 48vh;
+  }
+  .about-yellow-card {
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .logo-link {
+    margin-right: auto;
+  }
+  .nav-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .home-img,
+  .nav-hand-img,
+  .btn-art {
+    height: 28px;
+  }
+  .btn-art.home-art {
+    height: 22px;
+  }
+  .about-container {
+    padding: 95px 18px 30px;
+  }
+  .about-actions-group {
+    gap: 8px;
+  }
+  .about-pill-btn {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 14.5px;
+  }
+  .about-pill-btn .btn-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .about-card-scroll {
+    max-height: 240px;
+    padding: 18px 18px 26px 18px;
+  }
+  .character-img {
+    height: 65vh;
+    max-width: 100vw;
+  }
+}
+
+/* ==========================================================================
+   SLIDE 5: CONTACT ME INTERACTIVE FOLDER & SLIDING CARD
+   ========================================================================== */
+.slide-contact {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  transform: translateX(120px) scale(0.96);
+  overflow: visible;
+  padding-bottom: clamp(10px, 3.5vh, 40px);
+  box-sizing: border-box;
+}
+
+.slide-contact.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+}
+
+.slide-contact.slide-exit,
+.slide-contact.slide-exit-right {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(120px) scale(0.96);
+}
+
+.slide-contact.slide-exit-left {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-120px) scale(0.96);
+}
+
+.contact-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.contact-folder-wrapper {
+  position: relative;
+  width: min(510px, 88vw);
+  max-height: 52vh;
+  aspect-ratio: 1966 / 1667;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  user-select: none;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Layer Belakang Folder */
+.folder-layer {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.folder-back {
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  z-index: 1;
+}
+
+/* Layer Depan Saku Folder (Ada artwork Matahari Abel) */
+.folder-front {
+  bottom: 0;
+  height: calc(100% * 1357 / 1667);
+  object-fit: contain;
+  object-position: bottom center;
+  z-index: 3;
+}
+
+/* Kertas Kuning Slide-out Card */
+.contact-yellow-card {
+  position: absolute;
+  left: 50%;
+  top: 13.5%; /* Sembunyi masuk rapi ke dalam saku folder (hanya strip kuning atas yang tampak seperti gambar 1) */
+  width: 88%;
+  max-width: 440px;
+  background-color: #FFE8B6;
+  border-radius: clamp(16px, 2.5vw, 24px);
+  box-shadow: 0 10px 30px rgba(70, 15, 45, 0.16);
+  padding: clamp(22px, 3.2vw, 36px) clamp(22px, 3vw, 36px) clamp(22px, 3vw, 32px);
+  box-sizing: border-box;
+  z-index: 2;
+  transform: translateX(-50%) translateY(0);
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.28, 1), box-shadow 0.4s ease;
+  pointer-events: auto;
+  cursor: default;
+}
+
+/* Kertas kuning otomatis keluar saat cursor mengarah ke folder / kartu */
+.contact-folder-wrapper:hover .contact-yellow-card,
+.contact-folder-wrapper.is-open .contact-yellow-card,
+.contact-yellow-card:hover,
+.contact-yellow-card:focus-within {
+  transform: translateX(-50%) translateY(clamp(-255px, -30vh, -190px));
+  box-shadow: 0 22px 50px rgba(70, 15, 45, 0.26);
+}
+
+/* Judul Kartu */
+.contact-card-title {
+  margin: 0 0 clamp(16px, 2.2vw, 26px);
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+  color: #9D1862;
+  text-align: center;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+/* Baris Kontak */
+.contact-entry {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 20px);
+  margin-bottom: clamp(14px, 2vw, 20px);
+}
+
+.contact-entry:last-child {
+  margin-bottom: 0;
+}
+
+.contact-icon-anchor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9D1862;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.2s ease;
+  cursor: pointer !important;
+}
+
+.contact-icon-anchor:hover {
+  transform: scale(1.18);
+  color: #7A0F4B;
+}
+
+.contact-handles {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.contact-link {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(1.08rem, 1.85vw, 1.36rem);
+  font-weight: 600;
+  color: #9D1862;
+  text-decoration: none;
+  line-height: 1.35;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+  cursor: pointer !important;
+}
+
+.contact-link:hover {
+  color: #7A0F4B;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   SLIDE 5: PLAYGROUND / PHOTOBOOTH (Sesuai referensi kamera-photobooth-07.png)
+   ========================================================================== */
+.slide-playground {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateX(120px) scale(0.96);
+  padding: clamp(75px, 10vh, 105px) clamp(20px, 4vw, 60px) clamp(20px, 3.5vh, 40px);
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.slide-playground.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+}
+
+.slide-playground.slide-exit,
+.slide-playground.slide-exit-right {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(120px) scale(0.96);
+}
+
+.slide-playground.slide-exit-left {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-120px) scale(0.96);
+}
+
+/* Container Dua Kolom: Kiri Kamera, Kanan 4 Strip */
+.photobooth-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4.5vw, 64px);
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Kolom Kiri: Panggung Kamera */
+.photobooth-camera-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 1 680px;
+  width: 100%;
+  max-width: 680px;
+}
+
+/* Kotak Viewport Kamera: Mengikuti Rasio 2535 / 2076 */
+.photobooth-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2535 / 2076;
+  user-select: none;
+}
+
+/* Area Abu-abu Placeholder / Status Kamera */
+.photobooth-placeholder {
+  position: absolute;
+  left: 4.6%;
+  top: 3.8%;
+  width: 89.4%;
+  height: 71.2%;
+  background-color: #999999;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.photobooth-status-msg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  color: #ffffff;
+  font-family: var(--font-body);
+  max-width: 380px;
+}
+
+.camera-status-icon {
+  font-size: clamp(2.2rem, 3.8vw, 3rem);
+}
+
+.camera-status-text {
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.45;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* Live Video Clipper: Memotong Video & Pose Abel Persis di Area Dalam Bingkai Kamera */
+.photobooth-video-clipper {
+  position: absolute;
+  left: 4.6%;
+  top: 3.8%;
+  width: 89.4%;
+  height: 71.2%;
+  overflow: hidden;
+  border-radius: 4px;
+  z-index: 2;
+  background-color: #999999;
+}
+
+#photobooth-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* Efek cermin agar tampak natural seperti bercermin */
+  display: block;
+}
+
+/* Karakter Abel di Dalam Area Kamera (Pose 1: kanan menunjuk, Pose 2: kiri metal 🤘, Pose 3: kanan peace ✌️)
+   Ukuran & posisi presisi sesuai referensi tampilan-kalo-fotbar-1..3.png */
+.photobooth-abel-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.photobooth-abel-img {
+  position: absolute;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  display: block;
+}
+
+.photobooth-abel-img.is-pose-1 {
+  height: 138%;
+  bottom: -25%;
+  right: -15.5%;
+  left: auto;
+}
+
+.photobooth-abel-img.is-pose-2 {
+  height: 122%;
+  bottom: -14.5%;
+  left: -1.8%;
+  right: auto;
+}
+
+.photobooth-abel-img.is-pose-3 {
+  height: 120%;
+  bottom: -17%;
+  right: -2.2%;
+  left: auto;
+}
+
+/* Efek Kilatan Flash Saat Foto Dijepret */
+.photobooth-flash {
+  position: absolute;
+  inset: 0;
+  background-color: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8;
+  transition: opacity 0.08s ease-in;
+}
+
+.photobooth-flash.is-flashing {
+  opacity: 0.94;
+  transition: opacity 0.04s ease-out;
+}
+
+/* Overlay Hitung Mundur 3, 2, 1 */
+.photobooth-countdown-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.photobooth-countdown-img {
+  max-width: 48%;
+  max-height: 75%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.35));
+  animation: countdownPop 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+}
+
+@keyframes countdownPop {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.2;
+  }
+  35% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+}
+
+/* Bingkai Frame Hitam Dekoratif Asli (Selalu di depan, tidak menutupi klik) */
+.photobooth-frame-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Tombol Shutter Kamera Merah Asli */
+.photobooth-shutter-button {
+  position: absolute;
+  left: 51.3%;
+  top: 93.3%;
+  transform: translate(-50%, -50%);
+  width: 13.1%;
+  aspect-ratio: 332 / 229;
+  background: none;
+  border: none;
+  cursor: pointer !important;
+  padding: 0;
+  z-index: 15;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+              filter 0.18s ease;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+}
+
+.photobooth-shutter-button:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  filter: drop-shadow(0 6px 14px rgba(220, 40, 50, 0.4));
+}
+
+.photobooth-shutter-button:active,
+.photobooth-shutter-button.pressed {
+  transform: translate(-50%, -50%) scale(0.92);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.photobooth-shutter-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed !important;
+  filter: grayscale(0.5);
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.shutter-btn-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Indikator Jumlah Foto & Tombol Ulangi */
+.photobooth-counter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+  font-family: var(--font-heading);
+}
+
+.photobooth-counter-label {
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  font-weight: 700;
+  color: #353535;
+}
+
+.photobooth-counter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background-color: #353535;
+  color: #ffffff;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.photobooth-reset-btn,
+.photobooth-cancel-btn,
+.photobooth-proceed-btn {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ea138c;
+  background-color: #ffffff;
+  border: 2px solid #ea138c;
+  border-radius: 999px;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(234, 19, 140, 0.2);
+}
+
+.photobooth-cancel-btn {
+  color: #353535;
+  border-color: #353535;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.photobooth-reset-btn:hover,
+.photobooth-proceed-btn:hover {
+  background-color: #ea138c;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(234, 19, 140, 0.35);
+}
+
+.photobooth-cancel-btn:hover {
+  background-color: #353535;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+/* Kolom Kanan: Tombol "Snap some picture with me!" & 4 Template Strip Foto */
+.photobooth-right-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(18px, 3vh, 28px);
+  flex: 0 1 480px;
+  max-width: 520px;
+  width: 100%;
+  margin-bottom: clamp(24px, 4.5vh, 46px);
+}
+
+.btn-start-fotbar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(240px, 78%, 380px);
+  aspect-ratio: 3549 / 693;
+  background: transparent !important;
+  border: none !important;
+  padding: 0;
+  margin: 0;
+  cursor: pointer !important;
+  outline: none;
+  box-shadow: none !important;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-start-fotbar:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.btn-start-fotbar:active,
+.btn-start-fotbar.pressed {
+  transform: translateY(2px) scale(0.96);
+}
+
+.btn-start-fotbar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.photobooth-strips-shelf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.2vw, 16px);
+  width: 100%;
+  max-width: 520px;
+}
+
+.photostrip-item {
+  flex: 1 1 0;
+  max-width: 120px;
+  aspect-ratio: 1196 / 2884;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              filter 0.25s ease;
+}
+
+.photostrip-item:hover {
+  transform: translateY(-8px) scale(1.04);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.15));
+}
+
+.photostrip-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ==========================================================================
+   PHOTOBOOTH TAHAP 2: PEMILIHAN FRAME, PREVIEW STRIP & DOWNLOAD
+   ========================================================================== */
+.photobooth-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.photobooth-proceed-btn {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #ea138c;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 3px 12px rgba(234, 19, 140, 0.35);
+}
+
+.photobooth-proceed-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  background-color: #d00f7b;
+  box-shadow: 0 6px 18px rgba(234, 19, 140, 0.45);
+}
+
+/* Container Tampilan Hasil & Pemilihan Frame */
+.photobooth-result-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4.5vw, 64px);
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  animation: photoboothFadeIn 0.4s ease forwards;
+}
+
+@keyframes photoboothFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Kolom Kiri: Kartu Preview Photostrip Utuh */
+.photostrip-preview-col {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photostrip-card {
+  position: relative;
+  width: clamp(190px, 20vw, 280px);
+  aspect-ratio: 1196 / 2884;
+  border-radius: 10px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22), 0 4px 14px rgba(0, 0, 0, 0.08);
+  background-color: #ffffff;
+  overflow: hidden;
+  user-select: none;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.photostrip-card:hover {
+  transform: translateY(-4px);
+}
+
+/* 3 Slot Foto dalam Strip (Dihitung berdasarkan rasio slot asli 1196 x 2884) */
+.photostrip-slot {
+  position: absolute;
+  left: 10.368%;
+  width: 79.18%;
+  overflow: hidden;
+  background-color: #ececec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photostrip-slot.slot-top {
+  top: 6.207%;
+  height: 21.879%;
+}
+
+.photostrip-slot.slot-mid {
+  top: 32.559%;
+  height: 21.914%;
+}
+
+.photostrip-slot.slot-bot {
+  top: 58.946%;
+  height: 21.879%;
+}
+
+.photostrip-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photostrip-frame-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Kolom Kanan: Header, Pemilih 4 Frame & Tombol Action */
+.photobooth-controls-col {
+  flex: 1 1 480px;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.photobooth-result-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.photobooth-result-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 2.5vw, 2.3rem);
+  font-weight: 700;
+  color: #ea138c;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.photobooth-result-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  color: #4a4a4a;
+  margin: 0;
+}
+
+/* Grid 4 Pilihan Frame */
+.frame-selector-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(8px, 1.2vw, 14px);
+  width: 100%;
+}
+
+.frame-choice-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  padding: 8px 6px 10px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.frame-choice-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+}
+
+.frame-choice-btn.is-selected {
+  border-color: #ea138c;
+  background: rgba(234, 19, 140, 0.06);
+  box-shadow: 0 8px 24px rgba(234, 19, 140, 0.3);
+  transform: translateY(-4px);
+}
+
+.frame-choice-thumb-wrap {
+  width: 100%;
+  aspect-ratio: 1196 / 2884;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: #f7f7f7;
+}
+
+.frame-choice-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.frame-choice-name {
+  font-family: var(--font-heading);
+  font-size: clamp(0.82rem, 1vw, 0.95rem);
+  font-weight: 700;
+  color: #353535;
+}
+
+.frame-choice-btn.is-selected .frame-choice-name {
+  color: #ea138c;
+}
+
+.frame-check-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #ea138c;
+  color: #ffffff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(234, 19, 140, 0.45);
+}
+
+.frame-choice-btn.is-selected .frame-check-badge {
+  display: flex;
+}
+
+/* Action Buttons: Save Photo & Retake */
+.photobooth-action-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.btn-save-photo {
+  background: #ea138c;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  font-weight: 700;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(234, 19, 140, 0.35);
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-save-photo:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 10px 28px rgba(234, 19, 140, 0.48);
+  background: #d4107e;
+}
+
+.btn-save-photo:active {
+  transform: scale(0.96);
+}
+
+.btn-retake-photo {
+  background: #ffffff;
+  color: #353535;
+  border: 2.5px solid #353535;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 10px 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-retake-photo:hover {
+  background: #353535;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-retake-photo:active {
+  transform: scale(0.96);
+}
+
+/* Toast Notifikasi Download Berhasil */
+.photobooth-toast {
+  background-color: #353535;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  animation: toastPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.photobooth-toast.is-error {
+  background-color: #d32f2f;
+  color: #ffffff;
+}
+
+@keyframes toastPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive Breakpoints untuk Photobooth */
+@media (max-width: 992px) {
+  .photobooth-container {
+    flex-direction: column;
+    gap: 28px;
+    padding-bottom: 30px;
+  }
+  .photobooth-camera-stage {
+    max-width: 560px;
+  }
+  .photobooth-right-col {
+    max-width: 440px;
+    width: 100%;
+    align-items: center;
+    margin-bottom: 0;
+  }
+  .btn-start-fotbar {
+    width: clamp(230px, 84%, 350px);
+  }
+  .photobooth-strips-shelf {
+    max-width: 440px;
+    width: 100%;
+  }
+  .photobooth-result-wrapper {
+    flex-direction: column;
+    gap: 28px;
+    padding-bottom: 40px;
+  }
+  .photobooth-controls-col {
+    max-width: 480px;
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+  .photobooth-action-row {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .photobooth-camera-stage {
+    max-width: 100%;
+  }
+  .photostrip-item {
+    max-width: 75px;
+  }
+  .photostrip-card {
+    width: 180px;
+  }
+  .frame-choice-name {
+    font-size: 0.75rem;
+  }
+}
+
