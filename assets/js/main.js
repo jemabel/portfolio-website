@@ -2385,9 +2385,9 @@ document.addEventListener('DOMContentLoaded', () => {
       dataUrl: (window.PHOTOBOOTH_POSES && window.PHOTOBOOTH_POSES[2]) ? window.PHOTOBOOTH_POSES[2] : 'assets/image/pose-3.png',
       className: 'is-pose-3',
       align: 'right',
-      heightRatio: 1.20,
-      bottomOffsetRatio: 0.17,
-      xOffsetRatio: 0.022
+      heightRatio: 1.242,
+      bottomOffsetRatio: 0.187,
+      xOffsetRatio: 0.166
     }
   ];
 
