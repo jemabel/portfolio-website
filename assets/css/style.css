@@ -2287,6 +2287,16 @@ body.has-blurred-bg #polka-canvas,
   }
 }
 
+/* Penyesuaian khusus posisi speech bubble "Welcome!" pada tampilan mobile portrait (HP berdiri)
+   agar dekat dengan kepala maskot di sisi kiri seperti pada tampilan landscape */
+@media (max-width: 768px) and (orientation: portrait) {
+  .welcome-bubble {
+    left: clamp(8px, 3vw, 24px);
+    top: auto;
+    bottom: clamp(190px, 57vw, 415px);
+  }
+}
+
 /* ==========================================================================
    SLIDE 5: CONTACT ME INTERACTIVE FOLDER & SLIDING CARD
    ========================================================================== */
